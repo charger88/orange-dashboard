@@ -1,0 +1,26 @@
+Time	Hostname	Resolved IP	Ping, ms
+1764824222	archer-city.localhost	192.168.14.1	
+1764824123	breckenridge.localhost	192.168.14.2	23
+1764824254	cleburne.localhost	192.168.14.3	34
+1764824269	dublin.localhost		
+1764824265	ennis.localhost		
+1764824281	ferris.localhost		
+1764824285	granbury.localhost	192.168.14.7	34
+1764824227	haskell.localhost	192.168.14.8	65
+1764824265	irving.localhost	192.168.14.9	34
+1764824244	johnson-city.localhost	192.168.14.10	23
+1764824299	kerrville.localhost	192.168.14.11	65
+1764824227	los-ybanez.localhost	192.168.14.12	23
+1764824276	marfa.localhost		
+1764824265	nacogdoches.localhost	192.168.14.14	12
+1764824292	odessa.localhost	192.168.14.15	
+1764824264	plano.localhost	192.168.14.16	34
+1764824269	quanah.localhost	192.168.14.17	2145
+1764824254	round-rock.localhost	192.168.14.18	12
+1764824255	san-saba.localhost	192.168.14.19	
+1764824277	texarkana.localhost	192.168.14.20	54
+1764824252	uvalde.localhost	192.168.14.21	123
+1764824283	van-horn.localhost	192.168.14.22	21
+1764824213	waxahachie.localhost	192.168.14.23	
+1764824298	yoakum.localhost	192.168.14.24	
+1764824245	zavalla.localhost	192.168.14.25	53

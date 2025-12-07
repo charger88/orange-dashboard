@@ -1,0 +1,44 @@
+{
+    "name": "Primary channel internet traffic",
+    "gauges": [
+        {
+            "name": "Incoming traffic",
+            "width": 100,
+            "source": {
+                "type": "tsv",
+                "url": "data/traffic-in.tsv",
+                "refresh": 20
+            },
+            "type": "bar",
+            "profile": "traffic",
+            "config": {
+                "yAxis": {
+                    "max": 85899345920,
+                    "label": ["numberValue", 0.000000000116415322265625, " GBit", "en-US", { "maximumFractionDigits": 1 }]
+                },
+                "renderConfig": {
+                    "max_bar_color": "#ff8080"
+                }
+            }
+        },
+        {
+            "name": "Outgoing traffic",
+            "width": 100,
+            "source": {
+                "type": "tsv",
+                "url": "data/traffic-out.tsv",
+                "refresh": 20
+            },
+            "type": "bar",
+            "profile": "traffic",
+            "config": {
+                "yAxis": {
+                    "max": 8589934592
+                },
+                "renderConfig": {
+                    "max_bar_color": "#ff8080"
+                }
+            }
+        }
+    ]
+}

@@ -1,7 +1,11 @@
 {
   "name": "orange-dashboard",
-  "private": true,
+  "version": "0.0.1",
+  "description": "Orange.Dashboard is a customizable dashboard application for visualizing data through charts and tables.",
+  "private": false,
   "type": "module",
+  "homepage": "https://github.com/charger88/orange-dashboard",
+  "license": "MIT License",
   "scripts": {
     "build": "react-router build",
     "dev": "react-router dev",
@@ -12,6 +16,7 @@
     "@react-router/node": "^7.9.2",
     "@react-router/serve": "^7.9.2",
     "isbot": "^5.1.31",
+    "orange-charts": "^0.1.11",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "react-router": "^7.9.2"

@@ -1,0 +1,96 @@
+{
+    "name": "Servers monitoring",
+    "gauges": [{
+            "name": "Servers",
+            "width": 65,
+            "source": {
+                "type": "tsv",
+                "url": "data/servers.tsv"
+            },
+            "type": "table",
+            "config": {
+                "statusOrder": ["negative", "warning"],
+                "formatters": {
+                    "Time": ["secondsToDateTime", "en-US"]
+                },
+                "conditions": [
+                    {
+                        "column": "Resolved IP",
+                        "value": "",
+                        "status": "negative"
+                    },
+                    {
+                        "column": "Ping, ms",
+                        "value": null,
+                        "status": "negative"
+                    },
+                    {
+                        "column": "Ping, ms",
+                        "value": 50,
+                        "status": "warning",
+                        "operator": ">"
+                    },
+                    {
+                        "column": "Ping, ms",
+                        "value": 15,
+                        "status": "positive",
+                        "operator": "<"
+                    },
+                    {
+                        "column": "Ping, ms",
+                        "value": 50,
+                        "status": "not-important",
+                        "operator": "<="
+                    }
+                ]
+            }
+        },
+        {
+            "name": "Servers health overview",
+            "width": 35,
+            "source": {
+                "type": "tsv",
+                "url": "data/servers-overview.tsv"
+            },
+            "type": "pie",
+            "config": {
+                "sources": [{
+                    "property": "status",
+                    "value": "count",
+                    "mapping": { "Operational": "#80ff80", "Slow": "#ffcc80", "Problematic": "#ff8080" }
+                }],
+                "showDetails": {
+                    "message": "{label}: {value}"
+                }
+            }
+        },
+        {
+            "name": "Data Centers Voltage",
+            "width": 100,
+            "source": {
+                "type": "tsv",
+                "url": "data/voltage.tsv",
+                "refresh": 20
+            },
+            "type": "line",
+            "config": {
+                "sources": [
+                    { "property": "Data Center A", "color": "#808000" },
+                    { "property": "Data Center B", "color": "#008080" },
+                    { "property": "Data Center C", "color": "#800080" }
+                ],
+                "xAxis": {
+                    "label": ["secondsToTime", "en-US", { "hour": "2-digit", "minute": "2-digit" }],
+                    "source": "timestamp"
+                },
+                "yAxis": {
+                    "label": true,
+                    "min": 115,
+                    "max": 125,
+                    "lines": true
+                },
+                "showLegend": true
+            }
+        }
+    ]
+}

@@ -1,0 +1,39 @@
+{
+    "name": "Orange.Dashboard Demo",
+    "dashboards": {
+        "servers": {
+            "url": "servers-dashboard-config.json",
+            "name": "Servers monitoring"
+        },
+        "traffic": {
+            "url": "traffic-dashboard-config.json",
+            "name": "Internet traffic"
+        }
+    },
+    "config_profiles": {
+        "traffic": {
+            "sources": [
+                { "property": "bytes", "color": "#80ff80" }
+            ],
+            "xAxis": {
+                "label": ["secondsToTime", "en-US", { "hour": "2-digit", "minute": "2-digit" }],
+                "source": "timestamp"
+            },
+            "yAxis": {
+                "label": ["numberValue", 0.00000011920929, " MBit", "en-US", { "maximumFractionDigits": 0 }],
+                "min": 0,
+                "lines": true
+            },
+            "showDetails": {
+                "message": [
+                    "Date: {timestamp}",
+                    "Traffic: {bytes}"
+                ],
+                "formatters": {
+                    "timestamp": ["secondsToDateTime", "en-US"],
+                    "bytes": ["numberValue", 0.0009765625, " Kb/s", "en-US", { "maximumFractionDigits": 0 }]
+                }
+            }
+        }
+    }
+}

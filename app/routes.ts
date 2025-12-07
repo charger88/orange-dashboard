@@ -1,3 +1,13 @@
-import { type RouteConfig, index } from "@react-router/dev/routes";
+import {
+  type RouteConfig,
+  index,
+  route,
+  layout,
+} from "@react-router/dev/routes";
 
-export default [index("routes/home.tsx")] satisfies RouteConfig;
+export default [
+  layout("routes/dashboard-layout.tsx", [
+    index("routes/dashboard-list.tsx"),
+    route("dashboards/:id/:gaugeNumber?", "routes/dashboard-view.tsx"),
+  ]),
+] satisfies RouteConfig;

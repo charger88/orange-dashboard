@@ -1,15 +1,51 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+:root {
+    --color-bg: #d9ecff;
+    --color-bgWorkspace: #ffffff;
+    --color-text: #363b40;
+    --color-comment: #8a8f99;
+    --color-bgAside: #adbdcc;
+    --color-textAside: #363b40;
+    --color-bgHeader: #ffffff;
+    --color-textHeader: #363b40;
+    --color-linkColor: #00a1f2;
+    --color-linkColorHover: #0088cc;
+    --color-border: #c2c5cc;
+    --color-highlightedBColor: #f3f4f6;
 }
 
-html,
-body {
-  @apply bg-white dark:bg-gray-950;
+.dark {
+    --color-bg: #1a1a1a;
+    --color-bgWorkspace: #2d2d2d;
+    --color-text: #ffffff;
+    --color-comment: #9ca3af;
+    --color-bgAside: #0f0f0f;
+    --color-textAside: #e2e8f0;
+    --color-bgHeader: #0a0a0a;
+    --color-textHeader: #ffffff;
+    --color-linkColor: #60a5fa;
+    --color-linkColorHover: #3b82f6;
+    --color-border: #374151;
+    --color-highlightedBColor: #383838;
+}
 
-  @media (prefers-color-scheme: dark) {
-    color-scheme: dark;
-  }
+@theme {
+    --color-bg: var(--color-bg);
+    --color-bgWorkspace: var(--color-bgWorkspace);
+    --color-text: var(--color-text);
+    --color-comment: var(--color-comment);
+    --color-bgAside: var(--color-bgAside);
+    --color-textAside: var(--color-textAside);
+    --color-bgHeader: var(--color-bgHeader);
+    --color-textHeader: var(--color-textHeader);
+    --color-linkColor: var(--color-linkColor);
+    --color-linkColorHover: var(--color-linkColorHover);
+    --color-border: var(--color-border);
+    --color-highlightedBColor: var(--color-highlightedBColor);
+}
+
+.orange-chart-label {
+    font-size: 0.8em;
+    fill: currentColor;
 }
