@@ -1,5 +1,5 @@
 import type { ChartConfig, GaugeConfig, GaugeSourceType, TableConfig } from "~/types/config";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { GaugeData } from "~/types/gauge-data";
 import { parseCSV, parseTSV } from "~/utils/data-parsers";
 import { LoaderSpinner } from "~/components/loading-spinner";
@@ -22,22 +22,25 @@ type GaugeDataState =
 export function GaugeContainer({ config, onReady,  fullscreen = false, children }: { config: GaugeConfig, onReady?: () => void, fullscreen?: boolean, children?: React.ReactNode }) {
   const mainConfig = useMainConfig();
 
-  let builtConfig = { ...config };
-
-  if (builtConfig.profile) {
-    if (!mainConfig.config_profiles || !(builtConfig.profile in mainConfig.config_profiles)) {
-      throw new Error(`Profile "${builtConfig.profile}" is not defined in "config_profiles" of main config`)
-    }
-    builtConfig.config = deepMerge(mainConfig.config_profiles[builtConfig.profile], builtConfig.config ?? {});
-  }
-
   const cancelledRef = useRef(false);
   const [saveChartTrigger, setSaveChartTrigger] = useState(0);
   const [state, setState] = useState<GaugeDataState>({ status: "idle" });
+  const [buildingConfig, setBuildingConifg] = useState<boolean>(false);
   const [dataUpdatedAt, setDataUpdatedAt] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
 
-  const isChart = CHART_TYPES.includes(builtConfig.type);
+  const builtConfig = useMemo<GaugeConfig>(() => {
+    setBuildingConifg(true);
+    let c = { ...config };
+    if (c.profile) {
+      if (!mainConfig.config_profiles || !(c.profile in mainConfig.config_profiles)) {
+        throw new Error(`Profile "${c.profile}" is not defined in "config_profiles" of main config`)
+      }
+      c.config = deepMerge(mainConfig.config_profiles[c.profile], c.config ?? {});
+    }
+    setTimeout(() => setBuildingConifg(false), 0);
+    return c;
+  }, [config])
 
   function parseSourceData(sourceData: string, format: GaugeSourceType): GaugeData {
     if (format === "json") return JSON.parse(sourceData) as GaugeData;
@@ -52,7 +55,6 @@ export function GaugeContainer({ config, onReady,  fullscreen = false, children 
   }
 
   async function loadData() {
-    if (refreshing) refreshing;
     try {
       setRefreshing(true)
       const res = await fetch(prepareUrl(builtConfig.source.url));
@@ -76,6 +78,8 @@ export function GaugeContainer({ config, onReady,  fullscreen = false, children 
   useEffect(() => {
     let refreshInterval: NodeJS.Timeout;
     cancelledRef.current = false;
+    setRefreshing(false);
+    setState({ status: "idle" });
     (async () => {
       try {
         setState({ status: "loading" });
@@ -105,7 +109,7 @@ export function GaugeContainer({ config, onReady,  fullscreen = false, children 
       cancelledRef.current = true;
       if (refreshInterval) clearInterval(refreshInterval)
     };
-  }, [builtConfig.source.url, builtConfig.source.type]);
+  }, [config]);
 
   return (
     <div className={ fullscreen ? 'flex flex-col h-full' : 'flex flex-col h-full bg-bgWorkspace shadow p-4 rounded-md' }>
@@ -115,7 +119,7 @@ export function GaugeContainer({ config, onReady,  fullscreen = false, children 
           { !refreshing && (dataUpdatedAt > 0) && <div className="text-xs text-comment">{ (new Date(dataUpdatedAt)).toLocaleString() }</div> }
           { refreshing && <div className="text-xs text-comment">...</div> }
           <div className="flex gap-1">
-            { (state.status === "loaded") && isChart &&
+            { (state.status === "loaded") && CHART_TYPES.includes(builtConfig.type) &&
               <button className="text-linkColor hover:text-linkColorHover bg-bgWorkspace" onClick={() => setSaveChartTrigger(saveChartTrigger + 1)}>
                 <IconInline name="save" />
               </button>
@@ -129,12 +133,14 @@ export function GaugeContainer({ config, onReady,  fullscreen = false, children 
           </div>
         </div>
       </div>
+      {!buildingConfig &&
       <div className={`${!fullscreen && styles.gaugeContainerSmall} h-full`}>
         { (state.status === "idle" || state.status === "loading") && <LoaderSpinner message="Loading chart data" /> }
         { (state.status === "error") && <ErrorMessage title={'Unable to load gauge data'} message={state.message} /> }
-        { (state.status === "loaded") && isChart && <ChartElement chartType={builtConfig.type} config={builtConfig.config as ChartConfig} data={state.data} saveChartTrigger={saveChartTrigger} /> }
+        { (state.status === "loaded") && CHART_TYPES.includes(builtConfig.type) && <ChartElement chartType={builtConfig.type} config={builtConfig.config as ChartConfig} data={state.data} saveChartTrigger={saveChartTrigger} /> }
         { (state.status === "loaded") && (builtConfig.type === 'table') && <TableElement config={builtConfig.config as TableConfig} data={state.data} /> }
       </div>
+      }
     </div>
   );
 }

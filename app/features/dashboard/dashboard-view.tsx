@@ -11,7 +11,7 @@ export function DashboardView({ id, config }: { id: string, config: DashboardCon
       <div className="flex flex-wrap">
         {config.gauges.map((gcConfig: GaugeConfig, i: number) => (
           <div className="flex-none p-3 max-xl:!w-full" style={{ width: `${gcConfig.width || 100}%` }} key={i}>
-            <GaugeContainer config={gcConfig} key={`${id}:${i}`}>
+            <GaugeContainer config={gcConfig}>
               <Link className="text-linkColor hover:text-linkColorHover bg-bgWorkspace" to={`/dashboards/${id}/${i + 1}`}>
                 <IconInline name="expand" />
               </Link>

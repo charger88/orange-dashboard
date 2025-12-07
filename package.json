@@ -1,6 +1,6 @@
 {
   "name": "orange-dashboard",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Orange.Dashboard is a customizable dashboard application for visualizing data through charts and tables.",
   "private": false,
   "type": "module",

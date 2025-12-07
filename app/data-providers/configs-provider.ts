@@ -30,7 +30,7 @@ export function prepareUrl(url: string): string {
 }
 
 export async function loadMainConfig(): Promise<MainConfig> {
-  if (mainConfigCache && USE_CACHE) {
+  if (USE_CACHE && mainConfigCache) {
     return mainConfigCache;
   }
   const configUrl = getMainConfigUrl();
@@ -38,12 +38,14 @@ export async function loadMainConfig(): Promise<MainConfig> {
   if (res.status === 404) throw new Error("Configuration not found");
   if (!res.ok) throw new Error("Failed to load configuration");
   const config = (await res.json()) as MainConfig;
-  mainConfigCache = config;
+  if (USE_CACHE) {
+    mainConfigCache = config;
+  }
   return config;
 }
 
 export async function loadDashboardConfig(id: string): Promise<DashboardConfig> {
-  if (dashboardConfigCache.has(id) && USE_CACHE) {
+  if (USE_CACHE && dashboardConfigCache.has(id)) {
     return dashboardConfigCache.get(id)!;
   }
   const config = await loadMainConfig();
@@ -52,7 +54,9 @@ export async function loadDashboardConfig(id: string): Promise<DashboardConfig> 
   if (res.status === 404) throw new Error("Dashboard configuration not found");
   if (!res.ok) throw new Error("Failed to load dashboard configuration");
   const dashboardConfig = (await res.json()) as DashboardConfig;
-  dashboardConfigCache.set(id, dashboardConfig);
+  if (USE_CACHE) {
+    dashboardConfigCache.set(id, dashboardConfig);
+  }
   return dashboardConfig;
 }
 
